@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Local Diff Vault — 100% Offline Smart Diff, Secret Shield &amp; Interactive Hunk Merger">
+  <defs>
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#2A3342"/>
+    </pattern>
+  </defs>
+
+  <!-- Slate Ink Editorial Background -->
+  <rect width="1200" height="400" fill="#0F141D"/>
+  <rect width="1200" height="400" fill="url(#dotGrid)" opacity="0.55"/>
+
+  <!-- Outer Precision Frame -->
+  <rect x="20" y="20" width="1160" height="360" rx="16" fill="none" stroke="#263142" stroke-width="1.5"/>
+
+  <!-- Left Editorial Block -->
+  <!-- Geometric Shield Lock Icon + Eyebrow -->
+  <g transform="translate(60, 56)">
+    <rect x="0" y="0" width="44" height="44" rx="10" fill="#17202E" stroke="#2D3B52" stroke-width="1.5"/>
+    <path d="M16 20 v-3.5 a6 6 0 0 1 12 0 V20" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="13" y="20" width="18" height="13" rx="3" fill="none" stroke="#E2E8F0" stroke-width="2"/>
+    <circle cx="22" cy="26.5" r="1.8" fill="#34D399"/>
+
+    <text x="58" y="19" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="2" fill="#34D399">ZERO-NETWORK PRIVACY WORKBENCH</text>
+    <text x="58" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#8B9BB4">MYERS DIFF  ·  SECRET SHIELD  ·  HUNK MERGER</text>
+  </g>
+
+  <text x="60" y="176" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.6" fill="#F8FAFC">Local Diff Vault</text>
+  <text x="60" y="218" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" fill="#94A3B8">100% offline text, JSON, code &amp; .env diff engine with</text>
+  <text x="60" y="244" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" fill="#94A3B8">automatic secret detection and click-to-merge resolution.</text>
+
+  <!-- Feature Badges -->
+  <g transform="translate(60, 282)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">
+    <rect x="0" y="0" width="144" height="32" rx="6" fill="#102B22" stroke="#1F5D47"/>
+    <text x="72" y="20" text-anchor="middle" fill="#6EE7B7">0 BYTES SENT</text>
+
+    <rect x="156" y="0" width="144" height="32" rx="6" fill="#17202E" stroke="#2D3B52"/>
+    <text x="228" y="20" text-anchor="middle" fill="#CBD5E1">JSON KEY SORT</text>
+
+    <rect x="312" y="0" width="142" height="32" rx="6" fill="#17202E" stroke="#2D3B52"/>
+    <text x="383" y="20" text-anchor="middle" fill="#CBD5E1">.PATCH EXPORT</text>
+  </g>
+
+  <text x="60" y="352" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748B">SPLIT · UNIFIED · INTERACTIVE MERGE  |  PURE VANILLA JS  |  MIT</text>
+
+  <!-- Right Split-Diff Window Card -->
+  <g transform="translate(624, 48)">
+    <rect x="0" y="0" width="528" height="304" rx="12" fill="#131A26" stroke="#2A364B" stroke-width="1.5"/>
+
+    <!-- Window Header -->
+    <rect x="0" y="0" width="528" height="38" rx="12" fill="#182232"/>
+    <rect x="0" y="26" width="528" height="12" fill="#182232"/>
+    <line x1="0" y1="38" x2="528" y2="38" stroke="#2A364B"/>
+    <circle cx="18" cy="19" r="5" fill="#475569"/>
+    <circle cx="34" cy="19" r="5" fill="#475569"/>
+    <circle cx="50" cy="19" r="5" fill="#475569"/>
+    <text x="72" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#CBD5E1">.env.production  ↔  .env.staging</text>
+
+    <!-- Stats Pill -->
+    <rect x="410" y="9" width="44" height="20" rx="4" fill="#103226"/>
+    <text x="432" y="23" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#34D399">+4</text>
+    <rect x="462" y="9" width="44" height="20" rx="4" fill="#3A151B"/>
+    <text x="484" y="23" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#FB7185">-2</text>
+
+    <!-- Center Divider -->
+    <line x1="264" y1="38" x2="264" y2="254" stroke="#253145" stroke-width="1"/>
+
+    <!-- Diff Rows -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">
+      <!-- Row 1 Unchanged -->
+      <text x="14" y="64" fill="#475569">01</text>
+      <text x="38" y="64" fill="#94A3B8">NODE_ENV=production</text>
+      <text x="278" y="64" fill="#475569">01</text>
+      <text x="302" y="64" fill="#94A3B8">NODE_ENV=production</text>
+
+      <!-- Row 2 Deletion vs Addition -->
+      <rect x="1" y="76" width="262" height="28" fill="#35151C"/>
+      <rect x="265" y="76" width="262" height="28" fill="#102E24"/>
+      <text x="14" y="94" fill="#FB7185">02</text>
+      <text x="38" y="94" fill="#FDA4AF">- PORT=<tspan fill="#FFE4E6" font-weight="700">8080</tspan></text>
+      <text x="278" y="94" fill="#34D399">02</text>
+      <text x="302" y="94" fill="#6EE7B7">+ PORT=<tspan fill="#D1FAE5" font-weight="700">8443</tspan></text>
+
+      <!-- Row 3 Deletion vs Addition -->
+      <rect x="1" y="106" width="262" height="28" fill="#35151C"/>
+      <rect x="265" y="106" width="262" height="28" fill="#102E24"/>
+      <text x="14" y="124" fill="#FB7185">03</text>
+      <text x="38" y="124" fill="#FDA4AF">- REGION=us-east-1</text>
+      <text x="278" y="124" fill="#34D399">03</text>
+      <text x="302" y="124" fill="#6EE7B7">+ REGION=eu-central-1</text>
+
+      <!-- Row 4 Unchanged -->
+      <text x="14" y="154" fill="#475569">04</text>
+      <text x="38" y="154" fill="#94A3B8">REDIS_TLS=true</text>
+      <text x="278" y="154" fill="#475569">04</text>
+      <text x="302" y="154" fill="#94A3B8">REDIS_TLS=true</text>
+
+      <!-- Row 5 Added Only -->
+      <rect x="1" y="166" width="262" height="28" fill="#161E2C"/>
+      <rect x="265" y="166" width="262" height="28" fill="#102E24"/>
+      <text x="278" y="184" fill="#34D399">05</text>
+      <text x="302" y="184" fill="#6EE7B7">+ RATE_LIMIT_RPM=600</text>
+
+      <!-- Row 6 Secret Detected -->
+      <rect x="1" y="196" width="262" height="28" fill="#161E2C"/>
+      <rect x="265" y="196" width="262" height="28" fill="#102E24"/>
+      <text x="278" y="214" fill="#34D399">06</text>
+      <text x="302" y="214" fill="#6EE7B7">+ AWS_KEY=<tspan fill="#FBBF24">[MASKED]</tspan></text>
+    </g>
+
+    <!-- Bottom Secret Shield Status Bar -->
+    <line x1="0" y1="254" x2="528" y2="254" stroke="#253145"/>
+    <rect x="14" y="266" width="500" height="26" rx="6" fill="#112820" stroke="#1E523F"/>
+    <circle cx="30" cy="279" r="4" fill="#34D399"/>
+    <text x="44" y="283" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#A7F3D0">Secret Shield: 4 sensitive patterns detected · 0 bytes sent over network</text>
+  </g>
+</svg>

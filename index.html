@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Diff Vault — 100% Offline Smart Diff, Secret Shield &amp; Hunk Merger</title>
+  <meta name="description" content="Compare sensitive configs, .env files, JSON API payloads, and code 100% locally in your browser with Myers line + intraline diffing, smart JSON key sorting, secret detection, and click-to-merge hunk resolution.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <rect width="28" height="28" rx="6" fill="var(--brand-bg)" stroke="var(--border-strong)"/>
+            <path d="M10.5 13v-2.2a3.5 3.5 0 0 1 7 0V13" stroke="var(--add-accent)" stroke-width="2" stroke-linecap="round"/>
+            <rect x="8.5" y="13" width="11" height="8.5" rx="2" stroke="var(--text)" stroke-width="1.8"/>
+            <circle cx="14" cy="17.2" r="1.2" fill="var(--add-accent)"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title">Local Diff Vault</h1>
+          <p class="brand-sub">Offline Smart Diff · Secret Shield · Interactive Hunk Merger</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="preset-group" role="group" aria-label="Sample presets">
+          <span class="control-label">Samples:</span>
+          <button type="button" class="chip-btn active" data-preset="env">.env Config</button>
+          <button type="button" class="chip-btn" data-preset="json">Reordered JSON</button>
+          <button type="button" class="chip-btn" data-preset="code">Code Refactor</button>
+        </div>
+
+        <button id="themeToggleBtn" type="button" class="btn btn-secondary btn-icon" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="8" cy="8" r="3.2"/>
+            <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Secret & PII Shield Banner -->
+    <section id="shieldBanner" class="shield-banner" aria-live="polite">
+      <div class="shield-left">
+        <span class="shield-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M10 2.2 16.5 4.8v4.8c0 4.1-2.7 7.2-6.5 8.2-3.8-1-6.5-4.1-6.5-8.2V4.8L10 2.2Z" stroke-linejoin="round"/>
+            <path d="M7.3 10.1 9.2 12l3.7-3.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <div id="shieldHeadline" class="shield-headline">Scanning inputs locally…</div>
+          <div id="shieldDetail" class="shield-detail"></div>
+        </div>
+      </div>
+
+      <label class="mask-toggle">
+        <input id="maskExportToggle" type="checkbox" checked>
+        <span>Auto-Mask Secrets Before Export</span>
+      </label>
+    </section>
+
+    <!-- Dual Source Input Editors (Drag & Drop supported) -->
+    <section class="panel editors-panel">
+      <div class="editors-bar">
+        <div class="editors-bar-left">
+          <h2 class="panel-title">Source Inputs</h2>
+          <span class="hint-text">Paste text or drag &amp; drop files directly onto either editor</span>
+        </div>
+        <div class="editors-bar-actions">
+          <button id="swapBtn" type="button" class="btn btn-secondary btn-sm" title="Swap Left and Right inputs">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M3 5h10M10.5 2.5 13 5l-2.5 2.5M13 11H3M5.5 8.5 3 11l2.5 2.5"/>
+            </svg>
+            Swap Sides
+          </button>
+          <button id="clearBtn" type="button" class="btn btn-secondary btn-sm">Clear Both</button>
+          <button id="toggleEditorsBtn" type="button" class="btn btn-secondary btn-sm" aria-expanded="true">Collapse Editors</button>
+        </div>
+      </div>
+
+      <div id="editorsGrid" class="editors-grid">
+        <div class="editor-box" id="leftDropZone">
+          <div class="editor-head">
+            <span class="side-badge side-left">LEFT · ORIGINAL</span>
+            <input id="leftFileName" class="filename-input" type="text" value=".env.production" aria-label="Left file name">
+            <label class="file-pick-btn">
+              Load File
+              <input id="leftFileInput" type="file" hidden>
+            </label>
+          </div>
+          <textarea id="leftTextarea" class="code-input" spellcheck="false" placeholder="Paste original text, JSON, code, or drop a file here…"></textarea>
+        </div>
+
+        <div class="editor-box" id="rightDropZone">
+          <div class="editor-head">
+            <span class="side-badge side-right">RIGHT · MODIFIED</span>
+            <input id="rightFileName" class="filename-input" type="text" value=".env.staging" aria-label="Right file name">
+            <label class="file-pick-btn">
+              Load File
+              <input id="rightFileInput" type="file" hidden>
+            </label>
+          </div>
+          <textarea id="rightTextarea" class="code-input" spellcheck="false" placeholder="Paste modified text, JSON, code, or drop a file here…"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diff Workbench Toolbar -->
+    <section class="panel workbench-panel">
+      <div class="workbench-toolbar">
+        <div class="toolbar-row">
+          <div class="segmented" id="viewModeSwitch" role="tablist" aria-label="Diff view mode">
+            <button type="button" role="tab" aria-selected="true" data-view="split" class="active">Split View</button>
+            <button type="button" role="tab" aria-selected="false" data-view="unified">Unified View</button>
+            <button type="button" role="tab" aria-selected="false" data-view="merge">Interactive Merge</button>
+          </div>
+
+          <div class="preprocessors" role="group" aria-label="Diff pre-processors">
+            <label class="check-pill">
+              <input id="optIgnoreWs" type="checkbox">
+              <span>Ignore Whitespace</span>
+            </label>
+            <label class="check-pill">
+              <input id="optIgnoreCase" type="checkbox">
+              <span>Ignore Case</span>
+            </label>
+            <label class="check-pill">
+              <input id="optJsonCanon" type="checkbox">
+              <span>Smart JSON Canonicalize</span>
+            </label>
+            <label class="check-pill">
+              <input id="optSortLines" type="checkbox">
+              <span>Sort Lines</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="toolbar-row toolbar-row-bottom">
+          <div class="stats-bar" aria-label="Diff summary statistics">
+            <span id="statAdd" class="stat-pill stat-add">+0 additions</span>
+            <span id="statDel" class="stat-pill stat-del">-0 deletions</span>
+            <span id="statEq" class="stat-pill stat-eq">0 unchanged</span>
+            <span id="statHunks" class="stat-pill stat-hunk">0 hunks</span>
+            <span id="jsonStatusNote" class="json-note" hidden></span>
+          </div>
+
+          <div class="nav-export-actions">
+            <div class="hunk-nav">
+              <button id="prevHunkBtn" type="button" class="btn btn-secondary btn-sm" title="Jump to previous change">↑ Prev</button>
+              <span id="hunkPosLabel" class="mono hunk-pos">0 / 0</span>
+              <button id="nextHunkBtn" type="button" class="btn btn-secondary btn-sm" title="Jump to next change">↓ Next</button>
+            </div>
+            <button id="copyPatchBtn" type="button" class="btn btn-secondary btn-sm">Copy .patch</button>
+            <button id="downloadPatchBtn" type="button" class="btn btn-primary btn-sm">Download .patch</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diff Canvas -->
+      <div id="diffOutputContainer" class="diff-canvas" aria-label="Diff results"></div>
+
+      <!-- Merged Output Panel (visible in Interactive Merge view) -->
+      <div id="mergeOutputPanel" class="merge-output-panel" hidden>
+        <div class="merge-output-head">
+          <div>
+            <h3 class="merge-output-title">Live Merged Output</h3>
+            <span id="mergeSummaryText" class="merge-summary"></span>
+          </div>
+          <div class="merge-output-actions">
+            <button id="keepAllLeftBtn" type="button" class="btn btn-secondary btn-sm">All Left</button>
+            <button id="keepAllRightBtn" type="button" class="btn btn-secondary btn-sm">All Right</button>
+            <button id="copyMergedBtn" type="button" class="btn btn-secondary btn-sm">Copy Merged</button>
+            <button id="downloadMergedBtn" type="button" class="btn btn-primary btn-sm">Download Merged</button>
+          </div>
+        </div>
+        <pre id="mergedCodePreview" class="merged-code" tabindex="0"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Local Diff Vault · Pure Client-Side Myers Diff &amp; Secret Shield · Zero External Requests</span>
+      <span>100% Offline · MIT License</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./diff-engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
